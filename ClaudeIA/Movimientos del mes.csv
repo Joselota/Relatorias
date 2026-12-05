@@ -1,0 +1,21 @@
+﻿Fecha;N° documento;Tipo;Contraparte;Glosa;Cuenta contable;Monto (CLP);Estado conciliación;Respaldo adjunto
+03-11-2026;FV-10231;Ingreso;Ferretería Lomas del Sur Ltda.;Venta de mercadería;4101 Ventas;2380000;Conciliado;Sí
+04-11-2026;FC-5521;Egreso;Papelería Punto Norte Ltda.;Compra de insumos de oficina;5201 Gastos de oficina;86450;Conciliado;Sí
+05-11-2026;FC-88412;Egreso;Distribuidora Vega Alta SpA;Compra de mercadería;5101 Costo de ventas;1945000;Conciliado;Sí
+06-11-2026;BOL-3310;Egreso;Gasolinera Ruta 5 Km 40;Combustible camioneta;5204 Combustibles;68900;Conciliado;Sí
+07-11-2026;FC-88412;Egreso;Distribuidora Vega Alta SpA;Pago factura mercadería;5101 Costo de ventas;1945000;Conciliado;Sí
+08-11-2026;FV-10232;Ingreso;Constructora Cerro Verde Ltda.;Venta de mercadería;4101 Ventas;3150000;Conciliado;Sí
+10-11-2026;FC-2290;Egreso;Tecnología Mirador SpA;Compra notebook para gerencia;5201 Gastos de oficina;1290000;Conciliado;Sí
+11-11-2026;LIQ-11;Egreso;Remuneraciones;Pago de sueldos noviembre;5301 Remuneraciones;6420000;Conciliado;Sí
+12-11-2026;;Egreso;Restaurante Las Brasas;Almuerzo con clientes;5205 Gastos de representación;4850000;Conciliado;No
+13-11-2026;FC-7714;Egreso;Arriendos Plaza Oriente Ltda.;Arriendo bodega noviembre;5202 Arriendos;950000;Conciliado;Sí
+14-11-2026;FV-10233;Ingreso;Ferretería Lomas del Sur Ltda.;Venta de mercadería;4101 Ventas;1720000;Conciliado;Sí
+15-11-2026;TRF-0098;Egreso;Juan Pérez;Anticipo;1105 Anticipos a terceros;1500000;Conciliado;No
+18-11-2026;FC-3302;Egreso;Servicios Eléctricos Valle Sur;Mantención instalaciones;5203 Mantención;210000;Conciliado;Sí
+19-11-2026;DEP-4471;Ingreso;Depósito sin identificar;Depósito en cuenta corriente;1101 Banco;780000;Pendiente;No
+20-11-2026;FC-88530;Egreso;Distribuidora Vega Alta SpA;Compra de mercadería;5101 Costo de ventas;2110000;Conciliado;Sí
+22-11-2026;FV-10234;Ingreso;Comercial Bahía Azul SpA;Venta de mercadería;4101 Ventas;2640000;Pendiente;Sí
+25-11-2026;FC-1187;Egreso;Telefonía Enlace Total SpA;Plan telefonía e internet;5206 Servicios básicos;74990;Conciliado;Sí
+26-11-2026;FC-5590;Egreso;Papelería Punto Norte Ltda.;Compra de insumos de oficina;5201 Gastos de oficina;92300;Conciliado;Sí
+28-11-2026;FV-10235;Ingreso;Constructora Cerro Verde Ltda.;Venta de mercadería;4101 Ventas;1980000;Conciliado;Sí
+02-12-2026;FC-7790;Egreso;Arriendos Plaza Oriente Ltda.;Arriendo bodega diciembre;5202 Arriendos;950000;Conciliado;Sí
