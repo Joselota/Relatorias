@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIPER – Carga y descarga de cañerías de cobre con grúa horquilla</title>
+<meta name="claude:search" content="Matriz MIPER (identificación de peligros y evaluación de riesgos) para la carga y descarga de camiones con cañerías de cobre usando grúa horquilla en una bodega de materiales de construcción. Muestra tareas, peligros, nivel de riesgo, medidas de control y un plan de mejoras para presentar a jefatura. Formato de tabla imprimible, estilo informe de prevención de riesgos.">
+<style>
+:root{--ink:#1c2430;--mut:#5b6675;--line:#d9dee5;--bg:#f6f7f9;--card:#fff;--acc:#16365c;
+--bajo-bg:#e3f2e6;--bajo-fg:#1d5a2b;--med-bg:#fff1c9;--med-fg:#6b4b00;--alto-bg:#ffdcc2;--alto-fg:#8a3a00;--crit-bg:#f8d0d0;--crit-fg:#8c1414}
+@media (prefers-color-scheme:dark){:root{--ink:#e8ecf2;--mut:#a3adbb;--line:#323b49;--bg:#12161c;--card:#1a2029;--acc:#8db8ee;
+--bajo-bg:#1f3a27;--bajo-fg:#a8e0b5;--med-bg:#4a3b0d;--med-fg:#f4d98a;--alto-bg:#55290c;--alto-fg:#ffc59a;--crit-bg:#561a1a;--crit-fg:#ffb3b3}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 56px}
+header.top{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 4px}
+h1{font-size:24px;line-height:1.25;margin:0 0 14px;color:var(--acc)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 24px;margin:0;font-size:14px}
+.meta div span{display:block;font-size:12px;color:var(--mut)}
+h2{font-size:18px;margin:32px 0 10px;color:var(--acc)}
+p.lead{margin:0 0 10px}
+</style>
+<div class="wrap">
+<header class="top">
+  <p class="kicker">MIPER · Matriz de identificación de peligros y evaluación de riesgos</p>
+  <h1>Carga y descarga de camión con cañerías de cobre mediante grúa horquilla</h1>
+  <div class="meta">
+    <div><span>Empresa / Área</span>Distribución de materiales de construcción · Bodega</div>
+    <div><span>Proceso evaluado</span>Recepción y despacho de camión con cañerías de cobre</div>
+    <div><span>Elaborado por</span>Prevención de Riesgos</div>
+    <div><span>Fecha</span>14-12-2026</div>
+  </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;line-height:1.1}
+.kpi small{color:var(--mut)}
+.msg{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:14px 18px;margin-top:12px}
+.msg ul{margin:6px 0 0;padding-left:20px}
+</style>
+<h2>Resumen para jefatura</h2>
+<div class="kpis">
+  <div class="kpi"><b>12</b><small>tareas evaluadas, desde el ingreso del camión hasta su salida</small></div>
+  <div class="kpi"><b>9</b><small>con riesgo <strong>Alto</strong> hoy (los otros 3 son Medio)</small></div>
+  <div class="kpi"><b>0</b><small>con riesgo Alto después de aplicar las medidas propuestas</small></div>
+</div>
+<div class="msg">
+  <strong>Lo central:</strong> los accidentes graves de esta faena vienen de tres situaciones: <em>personas en la línea de fuego de la carga</em> (bajo o junto a paquetes de tubos largos), <em>camión que se mueve o personas que se suben a la carga</em>, y <em>tránsito mezclado de peatones y grúa horquilla</em>. Corregir esas tres baja la mayor parte del riesgo sin grandes inversiones.
+  <ul>
+    <li>Descargar solo desde el suelo, con camión inmovilizado y sin nadie sobre la carga.</li>
+    <li>Zona de exclusión alrededor de la maniobra y un solo señalero.</li>
+    <li>Accesorio adecuado para tubos largos: hoy la horquilla estándar los deja flexionar y balancear.</li>
+  </ul>
+</div>
+
+<style>
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.scale .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px}
+.scale h3{font-size:14px;margin:0 0 6px}
+.scale ul{margin:0;padding-left:18px}
+.lv{display:inline-block;min-width:74px;text-align:center;font-weight:600;font-size:12.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.lv.b{background:var(--bajo-bg);color:var(--bajo-fg)}
+.lv.m{background:var(--med-bg);color:var(--med-fg)}
+.lv.a{background:var(--alto-bg);color:var(--alto-fg)}
+.lv.c{background:var(--crit-bg);color:var(--crit-fg)}
+.lvrow{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px}
+</style>
+<h2>Cómo se valoró el riesgo</h2>
+<div class="scale">
+  <div class="box"><h3>Probabilidad (P)</h3><ul><li><b>1 Baja:</b> poco probable, no ha ocurrido</li><li><b>2 Media:</b> puede ocurrir alguna vez</li><li><b>3 Alta:</b> ocurre seguido o es esperable</li></ul></div>
+  <div class="box"><h3>Consecuencia (C)</h3><ul><li><b>1 Leve:</b> primeros auxilios</li><li><b>2 Grave:</b> lesión con días perdidos</li><li><b>3 Muy grave:</b> invalidez permanente o muerte</li></ul></div>
+  <div class="box"><h3>Nivel = P × C</h3>
+    <div class="lvrow"><span class="lv b">1–2 Bajo</span><span class="lv m">3–4 Medio</span><span class="lv a">6 Alto</span><span class="lv c">9 Crítico</span></div>
+    <div style="margin-top:8px;color:var(--mut)">Alto o Crítico: no se opera sin control inmediato.</div></div>
+</div>
+
+<style>
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table.miper{border-collapse:collapse;width:100%;min-width:1080px;font-size:13.5px}
+.miper th{background:var(--acc);color:#fff;text-align:left;padding:8px 10px;font-weight:600;position:sticky;top:0}
+@media (prefers-color-scheme:dark){.miper th{color:#0d1520}}
+.miper td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.miper td.c,.miper th.c{text-align:center}
+.miper tr.etapa td{background:var(--bg);font-weight:700;color:var(--acc);padding:6px 10px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.miper ul{margin:0;padding-left:16px}
+.miper li{margin:0 0 2px}
+.miper .who{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
+</style>
+<h2>Matriz MIPER</h2>
+<p class="lead" style="color:var(--mut);font-size:14px">En pantalla chica, desliza la tabla hacia los lados. Nivel actual = condición típica de esta operación sin controles verificados. Nivel residual = una vez aplicadas las medidas.</p>
+<div class="tw">
+<table class="miper">
+<thead><tr>
+<th class="c" style="width:34px">N°</th>
+<th style="width:17%">Tarea y acción del trabajador</th>
+<th style="width:14%">Peligro</th>
+<th style="width:16%">Riesgo y consecuencia</th>
+<th class="c" style="width:28px">P</th><th class="c" style="width:28px">C</th>
+<th class="c" style="width:84px">Nivel actual</th>
+<th>Medidas de control propuestas</th>
+<th class="c" style="width:84px">Nivel residual</th>
+</tr></thead>
+<tbody>
+
+<tr class="etapa"><td colspan="9">A. Llegada e inmovilización del camión</td></tr>
+<tr>
+<td class="c">1</td>
+<td>Ingreso y retroceso del camión al patio de descarga.<span class="who">Expuestos: chofer, ayudantes, peatones</span></td>
+<td>Vehículos en movimiento; peatones y grúa circulando por el mismo lugar.</td>
+<td>Atropello o choque. Lesiones graves o muerte.</td>
+<td class="c">2</td><td class="c">3</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Ruta peatonal demarcada y separada de la ruta de vehículos.</li><li>Un señalero guía el retroceso; nadie detrás del camión.</li><li>Velocidad máxima en patio y alarma de retroceso operativa.</li></ul></td>
+<td class="c"><span class="lv m">3 Medio</span></td>
+</tr>
+<tr>
+<td class="c">2</td>
+<td>Chofer estaciona y baja de la cabina; se inicia la descarga.<span class="who">Expuestos: operador de grúa, ayudante, chofer</span></td>
+<td>Camión sin inmovilizar; la grúa empuja la carga y transmite fuerza al camión.</td>
+<td>Camión se desplaza: atrapamiento o aplastamiento de personas entre camión, carga y grúa.</td>
+<td class="c">2</td><td class="c">3</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Freno de mano, motor apagado, calzas en las ruedas.</li><li>Llave del camión en poder del jefe de turno durante la descarga.</li><li>Lista de verificación «camión asegurado» antes de retirar amarras.</li></ul></td>
+<td class="c"><span class="lv m">3 Medio</span></td>
+</tr>
+
+<tr class="etapa"><td colspan="9">B. Preparación de la carga</td></tr>
+<tr>
+<td class="c">3</td>
+<td>Retiro de cinchas, flejes y amarras de los paquetes.<span class="who">Expuestos: ayudante, chofer</span></td>
+<td>Carga bajo tensión; flejes cortantes; paquetes que se corren al soltar.</td>
+<td>Golpe o aplastamiento por carga que cae; cortes en manos y cara.</td>
+<td class="c">3</td><td class="c">2</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Soltar desde el costado, fuera de la línea de caída, de a una amarra.</li><li>Cortador de fleje adecuado, guantes anticorte y lentes.</li><li>Verificar estabilidad del paquete antes de soltar la siguiente.</li></ul></td>
+<td class="c"><span class="lv m">4 Medio</span></td>
+</tr>
+<tr>
+<td class="c">4</td>
+<td>Se sube a la plataforma para sacar lona, guiar o enganchar.<span class="who">Expuestos: ayudante, chofer</span></td>
+<td>Trabajo a distinto nivel (plataforma sobre 1 m); superficie de carga resbalosa e irregular.</td>
+<td>Caída desde la plataforma. Fracturas, golpe en la cabeza.</td>
+<td class="c">3</td><td class="c">2</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Regla: <b>nadie sube a la carga</b>; la lona la retira el chofer.</li><li>Escalín o peldaños para acceso puntual; tres puntos de apoyo.</li><li>Calzado de seguridad con suela antideslizante.</li></ul></td>
+<td class="c"><span class="lv b">2 Bajo</span></td>
+</tr>
+
+<tr class="etapa"><td colspan="9">C. Descarga con grúa horquilla</td></tr>
+<tr>
+<td class="c">5</td>
+<td>Operador acerca la grúa e inserta las horquillas bajo el paquete.<span class="who">Expuestos: operador, ayudante que guía</span></td>
+<td>Maniobra con poca visibilidad; contacto horquilla–carga–camión.</td>
+<td>Golpe a la carga o al camión que la desestabiliza; ayudante golpeado.</td>
+<td class="c">2</td><td class="c">2</td><td class="c"><span class="lv m">4 Medio</span></td>
+<td><ul><li>Acercamiento lento, horquillas niveladas.</li><li>Ayudante a la vista del operador y fuera del radio de giro.</li><li>Señales manuales acordadas.</li></ul></td>
+<td class="c"><span class="lv b">2 Bajo</span></td>
+</tr>
+<tr>
+<td class="c">6</td>
+<td>Levante y retroceso con paquetes de tubos largos.<span class="who">Expuestos: operador, ayudante, cualquiera en el radio</span></td>
+<td>Tubos largos que flexionan y se balancean sobre horquillas cortas; carga que sobresale; peso mayor a la capacidad a ese centro de carga.</td>
+<td>Caída del paquete, volcamiento de la grúa, aplastamiento. Lesiones graves o muerte.</td>
+<td class="c">2</td><td class="c">3</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Conocer el peso del paquete (rotulado) y compararlo con la placa de capacidad de la grúa.</li><li>Extensiones de horquilla o accesorio para carga larga, con retención.</li><li>Paquetes zunchados completos; carga baja e inclinada hacia atrás al trasladar.</li><li>Zona de exclusión de 5 m: nadie bajo ni junto a la carga.</li></ul></td>
+<td class="c"><span class="lv m">3 Medio</span></td>
+</tr>
+<tr>
+<td class="c">7</td>
+<td>Traslado de la carga hasta la zona de estiba.<span class="who">Expuestos: operador, peatones, otros operadores</span></td>
+<td>Carga que tapa la visión; tránsito mixto; piso con desniveles, aceite o agua.</td>
+<td>Atropello, choque o volcamiento.</td>
+<td class="c">2</td><td class="c">3</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Si la carga tapa la visión: marcha atrás o señalero.</li><li>Luz azul y alarma sonora; espejos en esquinas ciegas.</li><li>Pasillos libres y pisos limpios; velocidad máxima señalizada.</li></ul></td>
+<td class="c"><span class="lv m">3 Medio</span></td>
+</tr>
+<tr>
+<td class="c">8</td>
+<td>Operación de la grúa durante el turno.<span class="who">Expuesto: operador</span></td>
+<td>Operador sin habilitación o sin revisión previa; falla de frenos o mástil; no uso de cinturón; vibración y mala postura.</td>
+<td>Volcamiento con atrapamiento del operador; lesión lumbar por exposición prolongada.</td>
+<td class="c">2</td><td class="c">3</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Licencia de conducir clase D vigente y autorización interna por escrito.</li><li>Lista de chequeo diaria y mantención preventiva con registro.</li><li>Cinturón obligatorio; sin pasajeros en la grúa.</li></ul></td>
+<td class="c"><span class="lv m">3 Medio</span></td>
+</tr>
+<tr>
+<td class="c">9</td>
+<td>Ayudante acomoda tubos sueltos y guía el descenso con las manos.<span class="who">Expuesto: ayudante</span></td>
+<td>Manejo manual de tubos; bordes cortantes; manos entre carga y soporte.</td>
+<td>Atrapamiento de manos, cortes y sobreesfuerzo lumbar.</td>
+<td class="c">3</td><td class="c">2</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>No guiar con las manos bajo carga suspendida; usar tacos y separadores.</li><li>Guantes anticorte; respetar el límite legal de manejo manual (25 kg por trabajador).</li><li>Levantar en dos cuando el tubo sea largo.</li></ul></td>
+<td class="c"><span class="lv b">2 Bajo</span></td>
+</tr>
+
+<tr class="etapa"><td colspan="9">D. Estiba, despacho y condiciones del lugar</td></tr>
+<tr>
+<td class="c">10</td>
+<td>Estiba de paquetes en rack o sobre el piso.<span class="who">Expuestos: operador, personal en el pasillo</span></td>
+<td>Carga en altura; rack sin capacidad rotulada o con golpes; paquetes mal apoyados.</td>
+<td>Derrumbe de la carga o del rack; aplastamiento.</td>
+<td class="c">2</td><td class="c">3</td><td class="c"><span class="lv a">6 Alto</span></td>
+<td><ul><li>Placa de capacidad en cada rack e inspección periódica.</li><li>Tacos y topes para que los tubos no rueden.</li><li>Pasillo despejado de personas mientras se eleva carga.</li></ul></td>
+<td class="c"><span class="lv m">3 Medio</span></td>
+</tr>
+<tr>
+<td class="c">11</td>
+<td>Carga del camión de despacho y amarre.<span class="who">Expuestos: operador, ayudante, chofer</span></td>
+<td>Carga mal distribuida o amarrada; exceso de peso.</td>
+<td>Pérdida de carga en ruta; los mismos golpes y caídas de las tareas 3 y 4.</td>
+<td class="c">2</td><td class="c">2</td><td class="c"><span class="lv m">4 Medio</span></td>
+<td><ul><li>Plan de carga con peso máximo del camión.</li><li>Amarras en buen estado, tensadas desde el suelo.</li><li>Revisión final por el jefe de turno.</li></ul></td>
+<td class="c"><span class="lv b">2 Bajo</span></td>
+</tr>
+<tr>
+<td class="c">12</td>
+<td>Trabajo con lluvia, poca luz o grúa a combustión en bodega cerrada.<span class="who">Expuestos: todo el equipo</span></td>
+<td>Gases de escape (monóxido de carbono), ruido, piso mojado, poca iluminación.</td>
+<td>Intoxicación, pérdida auditiva, resbalón o caída.</td>
+<td class="c">2</td><td class="c">2</td><td class="c"><span class="lv m">4 Medio</span></td>
+<td><ul><li>Ventilar o usar grúa eléctrica en zonas cerradas.</li><li>Iluminación adecuada en patio y andén; secar o cubrir zona de descarga.</li><li>Protección auditiva donde se mida ruido sobre el límite.</li></ul></td>
+<td class="c"><span class="lv b">2 Bajo</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<style>
+.plan{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.plan th{text-align:left;background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.plan td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.pw{overflow-x:auto}
+.pw .plan{min-width:680px}
+</style>
+<h2>Plan de mejoras por prioridad</h2>
+<div class="pw">
+<table class="plan">
+<thead><tr><th>Plazo</th><th>Mejora</th><th>Tareas</th><th>Responsable</th></tr></thead>
+<tbody>
+<tr><td><span class="tag">Esta semana</span></td><td>Protocolo «camión asegurado»: freno, calzas y llave retenida antes de soltar amarras.</td><td>2</td><td>Jefe de bodega</td></tr>
+<tr><td><span class="tag">Esta semana</span></td><td>Regla de no subir a la carga; chofer retira lona y se usa escalín para accesos puntuales.</td><td>3, 4</td><td>Jefe de bodega + Prevención</td></tr>
+<tr><td><span class="tag">15 días</span></td><td>Zona de exclusión de 5 m, señalero único y ruta peatonal demarcada en patio y andén.</td><td>1, 6, 7</td><td>Prevención + Operaciones</td></tr>
+<tr><td><span class="tag">30 días</span></td><td>Verificar licencia clase D, autorización interna, lista de chequeo diaria y capacitación en capacidad de carga.</td><td>8</td><td>Jefe de bodega + RR.HH.</td></tr>
+<tr><td><span class="tag">45 días</span></td><td>Comprar extensiones de horquilla o accesorio para tubos largos; exigir paquetes zunchados y rotulados con peso.</td><td>5, 6, 9</td><td>Compras + Prevención</td></tr>
+<tr><td><span class="tag">60 días</span></td><td>Rotular capacidad e inspeccionar racks; instalar espejos y alarma sonora o luz azul en grúas.</td><td>7, 10</td><td>Mantención + Prevención</td></tr>
+<tr><td><span class="tag">90 días</span></td><td>Evaluar andén o rampa a nivel del camión y circulación en un solo sentido.</td><td>1, 4, 7</td><td>Gerencia de operaciones</td></tr>
+</tbody>
+</table>
+</div>
+
+<style>
+.note{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:13.5px;color:var(--mut)}
+.note p{margin:0 0 6px}
+</style>
+<div class="note">
+  <p><strong style="color:var(--ink)">Alcance de este análisis.</strong> Está hecho sobre la operación típica de descarga con grúa horquilla en bodega, sin visita a terreno ni registro de esta faena. Los niveles de riesgo son estimaciones. Antes de oficializar la matriz hay que validarla en terreno con los trabajadores, el supervisor y el Comité Paritario, y ajustar P y C según lo observado.</p>
+  <p><strong style="color:var(--ink)">Marco de referencia.</strong> Ley 16.744, DS 594 (condiciones sanitarias y ambientales básicas) y normativa de manejo manual de carga (Ley 20.949). Confirmar vigencia de cada norma y de la clase de licencia antes de citarlas en documentos oficiales. Las personas expuestas deben ser informadas de estos riesgos y de las medidas de control (obligación de informar).</p>
+</div>
+</div>
+</body>
+</html>
