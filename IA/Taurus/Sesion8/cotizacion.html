@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotización</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1rem; background: #f3f5f7; color: #1d2733; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 1.75rem; background: #fff; border: 1px solid #d9dfe5; border-radius: 10px; }
+  h1 { margin: 0 0 1.25rem; font-size: 1.5rem; }
+  label { display: block; margin-bottom: .25rem; font-weight: 600; }
+  .campo { margin-bottom: 1rem; }
+  input { width: 100%; padding: .6rem .75rem; font: inherit; color: inherit; background: #fff; border: 1px solid #8a97a5; border-radius: 6px; }
+  input:focus { outline: 2px solid #1f5fa8; outline-offset: 1px; }
+  input[aria-invalid="true"] { border-color: #b3261e; }
+  .error { min-height: 0; color: #b3261e; font-size: .875rem; }
+  .alerta { margin: 0 0 1rem; padding: .75rem 1rem; background: #fff3d6; border: 1px solid #d99a1c; border-radius: 6px; color: #663f00; font-weight: 600; }
+  dl { margin: 1.25rem 0 0; border-top: 1px solid #d9dfe5; padding-top: .75rem; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+  .total { margin-top: .4rem; padding-top: .75rem; border-top: 1px solid #d9dfe5; font-size: 1.25rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cotización</h1>
+
+  <div class="campo">
+    <label for="cliente">Nombre del cliente</label>
+    <input id="cliente" type="text" autocomplete="off">
+  </div>
+  <div class="campo">
+    <label for="cantidad">Cantidad</label>
+    <input id="cantidad" type="text" inputmode="numeric" autocomplete="off" value="1" aria-describedby="error-cantidad">
+    <div class="error" id="error-cantidad" aria-live="polite"></div>
+  </div>
+  <div class="campo">
+    <label for="precio">Precio unitario, sin IVA ($)</label>
+    <input id="precio" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 15.000" aria-describedby="error-precio">
+    <div class="error" id="error-precio" aria-live="polite"></div>
+  </div>
+  <div class="campo">
+    <label for="descuento">Descuento (%)</label>
+    <input id="descuento" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="error-descuento">
+    <div class="error" id="error-descuento" aria-live="polite"></div>
+  </div>
+
+  <div role="alert"><p class="alerta" id="alerta" hidden>Requiere aprobación de jefatura</p></div>
+
+  <dl>
+    <div><dt>Subtotal</dt><dd id="r-subtotal"></dd></div>
+    <div><dt>Descuento</dt><dd id="r-descuento"></dd></div>
+    <div><dt>IVA (19%)</dt><dd id="r-iva"></dd></div>
+    <div class="total"><dt>Total</dt><dd id="r-total"></dd></div>
+  </dl>
+</main>
+
+<script>
+  const IVA = 19;               // porcentaje
+  const LIMITE_DESCUENTO = 5;   // sobre este porcentaje se requiere aprobación
+
+  const $ = id => document.getElementById(id);
+  const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const pesos = n => (n < 0 ? "-$" : "$") + miles(Math.abs(n));
+
+  // Acepta 15000 o 15.000. Devuelve NaN si el texto no es un número entero válido.
+  function leerEntero(texto) {
+    const t = texto.replace(/[\s$]/g, "");
+    if (t === "") return 0;
+    return /^(\d+|\d{1,3}(\.\d{3})+)$/.test(t) ? Number(t.replace(/\./g, "")) : NaN;
+  }
+
+  // Acepta coma o punto decimal: 5,5 o 5.5
+  function leerPorcentaje(texto) {
+    const t = texto.replace(/[\s%]/g, "").replace(",", ".");
+    if (t === "") return 0;
+    const n = /^\d+(\.\d*)?$/.test(t) ? Number(t) : NaN;
+    return n <= 100 ? n : NaN;
+  }
+
+  function validar(id, valido, mensaje) {
+    $(id).setAttribute("aria-invalid", String(!valido));
+    $("error-" + id).textContent = valido ? "" : mensaje;
+    return valido;
+  }
+
+  function calcular() {
+    const cantidad = leerEntero($("cantidad").value);
+    const precio = leerEntero($("precio").value);
+    const porcentaje = leerPorcentaje($("descuento").value);
+
+    const validos = [
+      validar("cantidad", !Number.isNaN(cantidad), "Ingresa un número entero, sin decimales."),
+      validar("precio", !Number.isNaN(precio), "Ingresa un monto en pesos, sin decimales."),
+      validar("descuento", !Number.isNaN(porcentaje), "Ingresa un porcentaje entre 0 y 100.")
+    ].every(Boolean);
+
+    $("alerta").hidden = !(porcentaje > LIMITE_DESCUENTO);
+
+    if (!validos) {
+      for (const r of ["subtotal", "descuento", "iva", "total"]) $("r-" + r).textContent = "—";
+      return;
+    }
+
+    // Cada monto se redondea al peso, para que las líneas sumen exactamente el total.
+    const subtotal = cantidad * precio;
+    const descuento = Math.round(subtotal * porcentaje / 100);
+    const neto = subtotal - descuento;
+    const iva = Math.round(neto * IVA / 100);
+
+    $("r-subtotal").textContent = pesos(subtotal);
+    $("r-descuento").textContent = pesos(-descuento);
+    $("r-iva").textContent = pesos(iva);
+    $("r-total").textContent = pesos(neto + iva);
+  }
+
+  for (const id of ["cantidad", "precio", "descuento"]) $(id).addEventListener("input", calcular);
+  for (const id of ["cantidad", "precio"]) {
+    $(id).addEventListener("blur", e => {
+      const n = leerEntero(e.target.value);
+      if (e.target.value.trim() && !Number.isNaN(n)) e.target.value = miles(n);
+    });
+  }
+  calcular();
+</script>
+</body>
+</html>
